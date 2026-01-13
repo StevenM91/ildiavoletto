@@ -1,0 +1,31 @@
+.card {
+  background-color: var(--bg-secondary);
+  border-radius: var(--radius-lg);
+  padding: var(--spacing-lg);
+  border: 1px solid var(--color-grey-light);
+  transition: var(--transition-normal);
+}
+
+.default {
+  border-color: var(--color-grey-light);
+}
+
+.bordered {
+  border: 2px solid var(--color-bronze);
+}
+
+.bronze {
+  background-color: rgba(166, 114, 69, 0.1);
+  border-color: var(--color-bronze);
+}
+
+.highlight {
+  background-color: rgba(166, 114, 69, 0.05);
+  border-left: 4px solid var(--color-bronze);
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  .card {
+    box-shadow: var(--shadow-md);
+  }
+}

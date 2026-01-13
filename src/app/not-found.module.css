@@ -1,0 +1,319 @@
+/* Not Found Page Styles */
+
+.main {
+  flex-grow: 1;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: var(--spacing-md);
+  position: relative;
+  overflow: hidden;
+  min-height: calc(100vh - clamp(70px, 10vh, 90px));
+}
+
+@media (min-width: 640px) {
+  .main {
+    padding: var(--spacing-lg);
+  }
+}
+
+@media (min-width: 1024px) {
+  .main {
+    padding: var(--spacing-2xl);
+  }
+}
+
+/* Background Pattern */
+.backgroundPattern {
+  position: absolute;
+  inset: 0;
+  opacity: 0.03;
+  pointer-events: none;
+  background-image: radial-gradient(#5e2510 1px, transparent 1px);
+  background-size: 32px 32px;
+}
+
+.main :global(.dark) .backgroundPattern {
+  opacity: 0.05;
+}
+
+/* Central Card */
+.card {
+  position: relative;
+  background-color: #f9f8f6;
+  width: 100%;
+  max-width: 896px;
+  border-radius: clamp(12px, 2vw, 16px);
+  box-shadow: 0 20px 40px -10px rgba(223, 155, 38, 0.1);
+  border: 1px solid rgba(255, 255, 255, 0.5);
+  padding: clamp(var(--spacing-lg), 6vw, var(--spacing-2xl));
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  text-align: center;
+}
+
+@media (min-width: 768px) {
+  .card {
+    padding: clamp(var(--spacing-xl), 8vw, var(--spacing-3xl));
+  }
+}
+
+@media (min-width: 1024px) {
+  .card {
+    padding: 80px;
+  }
+}
+
+.card :global(.dark) {
+  background-color: #2c150f;
+  border-color: rgba(255, 255, 255, 0.05);
+}
+
+/* Decorative Icon */
+.decorativeIcon {
+  margin-bottom: 32px;
+  font-size: 48px;
+  animation: rotate 20s linear infinite;
+}
+
+@keyframes rotate {
+  from {
+    transform: rotate(0deg);
+  }
+  to {
+    transform: rotate(360deg);
+  }
+}
+
+/* Error Code */
+.errorCode {
+  font-family: 'Newsreader', serif;
+  font-weight: 900;
+  font-size: clamp(80px, 18vw, 150px);
+  line-height: 1;
+  color: #5e2510;
+  letter-spacing: -0.05em;
+  opacity: 0.9;
+  margin-bottom: clamp(16px, 4vw, 24px);
+  user-select: none;
+}
+
+.card :global(.dark) .errorCode {
+  color: #df9b26;
+}
+
+/* Message Container */
+.messageContainer {
+  margin-bottom: 40px;
+  max-width: 448px;
+  margin-left: auto;
+  margin-right: auto;
+}
+
+.messageContainer h2 {
+  font-family: 'Newsreader', serif;
+  font-size: 24px;
+  font-weight: 700;
+  color: #5e2510;
+  margin: 0 0 16px 0;
+}
+
+@media (min-width: 768px) {
+  .messageContainer h2 {
+    font-size: 32px;
+  }
+}
+
+.card :global(.dark) .messageContainer h2 {
+  color: white;
+}
+
+.messageContainer p {
+  font-family: 'Noto Sans', sans-serif;
+  font-size: 18px;
+  color: #7b766f;
+  margin: 0;
+  font-weight: 300;
+  line-height: 1.6;
+}
+
+.card :global(.dark) .messageContainer p {
+  color: #aca69e;
+}
+
+/* Divider */
+.divider {
+  width: 48px;
+  height: 4px;
+  background: linear-gradient(to right, transparent, #df9b26, transparent);
+  margin-bottom: 48px;
+  animation: pulse 2s ease-in-out infinite;
+}
+
+@keyframes pulse {
+  0%, 100% {
+    width: 48px;
+  }
+  50% {
+    width: 64px;
+  }
+}
+
+/* Buttons Container */
+.buttonsContainer {
+  display: flex;
+  flex-direction: column;
+  gap: 20px;
+  width: 100%;
+}
+
+@media (min-width: 640px) {
+  .buttonsContainer {
+    flex-direction: row;
+    width: auto;
+    align-items: center;
+    justify-content: center;
+  }
+}
+
+/* Primary Button */
+.primaryButton {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 12px;
+  width: 100%;
+  min-width: 240px;
+  height: 64px;
+  border-radius: 12px;
+  background: linear-gradient(to bottom right, #df9b26, #c97a1f);
+  color: white;
+  font-family: 'Noto Sans', sans-serif;
+  font-weight: 700;
+  font-size: 18px;
+  text-decoration: none;
+  box-shadow: 0 10px 25px -5px rgba(223, 155, 38, 0.3);
+  border: none;
+  cursor: pointer;
+  transition: all 0.3s ease-out;
+  position: relative;
+  overflow: hidden;
+}
+
+@media (min-width: 640px) {
+  .primaryButton {
+    width: auto;
+  }
+}
+
+.primaryButton:hover {
+  box-shadow: 0 20px 40px -5px rgba(223, 155, 38, 0.5);
+  transform: translateY(-4px) scale(1.08);
+}
+
+.primaryButton:active {
+  transform: scale(0.95);
+}
+
+/* Shimmer effect */
+.primaryButton::before {
+  content: '';
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(90deg, transparent, rgba(255, 255, 255, 0.3), transparent);
+  transform: translateX(-100%) skewX(-12deg);
+  opacity: 0;
+}
+
+.primaryButton:hover::before {
+  animation: shimmer 0.7s ease-in-out;
+}
+
+@keyframes shimmer {
+  0% {
+    transform: translateX(-100%) skewX(-12deg);
+    opacity: 0;
+  }
+  50% {
+    opacity: 0.2;
+  }
+  100% {
+    transform: translateX(100%) skewX(-12deg);
+    opacity: 0;
+  }
+}
+
+/* Secondary Button */
+.secondaryButton {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 12px;
+  width: 100%;
+  min-width: 240px;
+  height: 64px;
+  border-radius: 12px;
+  border: 2px solid #df9b26;
+  background-color: transparent;
+  color: #df9b26;
+  font-family: 'Noto Sans', sans-serif;
+  font-weight: 700;
+  font-size: 18px;
+  text-decoration: none;
+  box-shadow: 0 10px 25px -5px rgba(223, 155, 38, 0.2);
+  cursor: pointer;
+  transition: all 0.3s ease-out;
+  position: relative;
+  overflow: hidden;
+}
+
+@media (min-width: 640px) {
+  .secondaryButton {
+    width: auto;
+  }
+}
+
+.secondaryButton:hover {
+  box-shadow: 0 20px 40px -5px rgba(223, 155, 38, 0.4);
+  transform: translateY(-4px) scale(1.08);
+  background: linear-gradient(to bottom right, rgba(223, 155, 38, 0.1), rgba(223, 155, 38, 0.05));
+}
+
+.secondaryButton:active {
+  transform: scale(0.95);
+}
+
+/* Help Text */
+.helpText {
+  margin-top: 48px;
+  color: #7b766f;
+  font-size: 14px;
+  font-family: 'Noto Sans', sans-serif;
+}
+
+.card :global(.dark) .helpText {
+  color: #aca69e;
+}
+
+.helpLink {
+  color: #df9b26;
+  font-weight: 600;
+  text-decoration: none;
+  transition: all 0.3s ease;
+  margin-left: 8px;
+}
+
+.helpLink:hover {
+  color: #e8a73a;
+  text-decoration: underline;
+}
+
+/* SVG Icon */
+.buttonIcon {
+  width: 20px;
+  height: 20px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}

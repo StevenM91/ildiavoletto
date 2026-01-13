@@ -1,0 +1,65 @@
+.button {
+  padding: var(--spacing-sm) var(--spacing-md);
+  border-radius: var(--radius-md);
+  font-family: var(--font-felix);
+  font-weight: 600;
+  cursor: pointer;
+  border: none;
+  transition: var(--transition-normal);
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: var(--spacing-sm);
+}
+
+/* Variantes */
+.primary {
+  background-color: var(--color-bronze);
+  color: var(--color-white);
+}
+
+.primary:hover:not(:disabled) {
+  background-color: var(--color-bronze-dark);
+}
+
+.secondary {
+  background-color: transparent;
+  color: var(--color-bronze);
+  border: 2px solid var(--color-bronze);
+}
+
+.secondary:hover:not(:disabled) {
+  background-color: var(--color-bronze);
+  color: var(--color-white);
+}
+
+.tertiary {
+  background-color: var(--color-grey);
+  color: var(--color-white);
+}
+
+.tertiary:hover:not(:disabled) {
+  background-color: var(--color-grey-light);
+}
+
+/* Tailles */
+.sm {
+  padding: var(--spacing-xs) var(--spacing-sm);
+  font-size: 0.875rem;
+}
+
+.md {
+  padding: var(--spacing-sm) var(--spacing-md);
+  font-size: 1rem;
+}
+
+.lg {
+  padding: var(--spacing-md) var(--spacing-lg);
+  font-size: 1.125rem;
+}
+
+/* État désactivé */
+.button:disabled {
+  opacity: 0.5;
+  cursor: not-allowed;
+}

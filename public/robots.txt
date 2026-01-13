@@ -1,0 +1,10 @@
+# www.robotstxt.org/
+# https://www.google.com/support/webmasters/bin/answer.py?hl=en&answer=156449
+
+User-agent: *
+Allow: /
+Disallow: /api/
+Disallow: /_next/
+Disallow: /build/
+
+Sitemap: https://www.diavoletto.fr/sitemap.xml

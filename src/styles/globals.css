@@ -1,0 +1,240 @@
+/* ============================
+   STYLES GLOBAUX - DESIGN AAA
+   ============================ */
+
+@import "./variables.css";
+
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+
+html {
+  scroll-behavior: smooth;
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+  width: 100%;
+  height: 100%;
+  overflow-x: hidden;
+}
+
+body {
+  background-color: var(--bg-primary);
+  color: var(--text-primary);
+  font-family: var(--font-body);
+  font-size: 1rem;
+  line-height: 1.7;
+  font-weight: 400;
+  width: 100%;
+  margin: 0;
+  overflow-x: hidden;
+  letter-spacing: 0.3px;
+}
+
+main {
+  width: 100%;
+}
+
+/* ============================
+   HIÉRARCHIE TYPOGRAPHIQUE
+   ============================ */
+
+h1, h2, h3, h4, h5, h6 {
+  font-family: var(--font-title);
+  font-weight: 600;
+  line-height: 1.2;
+  color: var(--text-primary);
+  letter-spacing: -0.5px;
+}
+
+h1 {
+  font-size: clamp(2.5rem, 6vw, 4.5rem);
+  font-weight: 700;
+  margin-bottom: var(--spacing-lg);
+  letter-spacing: -1px;
+}
+
+h2 {
+  font-size: clamp(1.75rem, 4.5vw, 3.25rem);
+  font-weight: 700;
+  margin-bottom: var(--spacing-md);
+  letter-spacing: -0.8px;
+}
+
+h3 {
+  font-size: clamp(1.5rem, 3.5vw, 2.25rem);
+  font-weight: 600;
+  margin-bottom: var(--spacing-md);
+  letter-spacing: -0.5px;
+}
+
+h4 {
+  font-size: clamp(1.25rem, 2.5vw, 1.75rem);
+  font-weight: 600;
+  margin-bottom: var(--spacing-sm);
+}
+
+h5, h6 {
+  font-size: 1rem;
+  font-weight: 600;
+  margin-bottom: var(--spacing-sm);
+}
+
+p {
+  margin-bottom: var(--spacing-md);
+  color: var(--text-primary);
+  line-height: 1.8;
+}
+
+a {
+  color: var(--color-bronze);
+  text-decoration: none;
+  transition: all var(--transition-normal);
+  font-weight: 500;
+}
+
+a:hover {
+  color: var(--color-bronze-dark);
+  text-decoration: underline;
+}
+
+li {
+  list-style: none;
+}
+
+/* ============================
+   BOUTONS
+   ============================ */
+
+button {
+  font-family: var(--font-felix);
+  border: none;
+  cursor: pointer;
+  transition: var(--transition-normal);
+}
+
+/* ============================
+   FORMULAIRES
+   ============================ */
+
+input,
+textarea,
+select {
+  background-color: var(--bg-secondary);
+  color: var(--text-primary);
+  border: 1px solid var(--color-bronze);
+  padding: var(--spacing-sm);
+  border-radius: var(--radius-md);
+  font-family: var(--font-felix);
+  transition: var(--transition-normal);
+}
+
+input:focus,
+textarea:focus,
+select:focus {
+  outline: none;
+  border-color: var(--color-bronze-light);
+  box-shadow: 0 0 0 3px rgba(166, 114, 69, 0.1);
+}
+
+/* ============================
+   CONTENEUR PRINCIPAL
+   ============================ */
+
+.container {
+  width: 100%;
+  padding: 0 var(--spacing-md);
+  margin: 0 auto;
+  display: flex;
+  flex-direction: column;
+}
+
+/* ============================
+   RESPONSIVE DESIGN
+   ============================ */
+
+@media (min-width: 640px) {
+  .container {
+    width: 640px;
+    padding: 0;
+  }
+}
+
+@media (min-width: 768px) {
+  .container {
+    width: 768px;
+  }
+}
+
+@media (min-width: 1024px) {
+  .container {
+    width: 1024px;
+    padding: 0;
+  }
+}
+
+@media (min-width: 1280px) {
+  .container {
+    width: 1280px;
+  }
+}
+
+@media (min-width: 1366px) {
+  .container {
+    width: 1366px;
+  }
+}
+
+@media (min-width: 1536px) {
+  .container {
+    width: 1400px;
+  }
+}
+
+/* ============================
+   UTILITAIRES
+   ============================ */
+
+.text-center {
+  text-align: center;
+}
+
+.text-bronze {
+  color: var(--color-bronze);
+}
+
+.bg-bronze {
+  background-color: var(--color-bronze);
+}
+
+.hidden {
+  display: none !important;
+}
+
+.sr-only {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  padding: 0;
+  margin: -1px;
+  overflow: hidden;
+  clip: rect(0, 0, 0, 0);
+  white-space: nowrap;
+  border-width: 0;
+}
+
+/* ============================
+   ACCESSIBILITÉ
+   ============================ */
+
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+    scroll-behavior: auto !important;
+  }
+}
